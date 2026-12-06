@@ -28,3 +28,21 @@ require("default.hypr.toggles")
 
 -- Add any other personal Hyprland configuration below.
 -- o.window("qemu", { workspace = "5" })
+
+-- LumaShift: compact floating window.
+hl.window_rule({
+  name = "lumashift-float",
+  match = { class = "^io\\.github\\.lumashift\\.LumaShift$" },
+  float = true,
+  size = "500 640",
+  center = true,
+})
+
+-- LumaShift preferences: floating settings window.
+hl.window_rule({
+  name = "lumashift-prefs-float",
+  match = { class = "^lumashift-ui$" },
+  float = true,
+  size = "640 560",
+  center = true,
+})

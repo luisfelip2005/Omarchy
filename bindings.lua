@@ -37,11 +37,11 @@ o.bind("SUPER + SHIFT + CTRL + F5", "Decrease brightness", os.getenv("HOME") .. 
 o.bind("SUPER + SHIFT + CTRL + F6", "Increase brightness", os.getenv("HOME") .. "/.config/hypr/controllers/increase_brightness.sh")
 
 -- Night light (hyprsunset): toggle on/off (restored from the old bindings.conf)
-o.bind("SUPER + ALT + N", "Toggle night light", os.getenv("HOME") .. "/.config/hypr/controllers/toggle_night_light.sh")
+o.bind("SUPER + ALT + N", "LumaShift: toggle", "lumashiftctl toggle")
 
 -- Night light (hyprsunset): more orange = lower temperature
-o.bind("SUPER + CTRL + SHIFT + N", "Night light: more orange (decrease temperature)", os.getenv("HOME") .. "/.config/hypr/controllers/decrease_temperature.sh")
-o.bind("SUPER + CTRL + ALT + N", "Night light: less orange (increase temperature)", os.getenv("HOME") .. "/.config/hypr/controllers/increase_temperature.sh")
+o.bind("SUPER + CTRL + SHIFT + N", "LumaShift: warmer", "lumashiftctl adjust-temperature -100")
+o.bind("SUPER + CTRL + ALT + N", "LumaShift: cooler", "lumashiftctl adjust-temperature 100")
 
 -- Close windows on SUPER + Q only (unbind the extra default on SUPER + W)
 hl.unbind("SUPER + W")
@@ -77,5 +77,16 @@ o.bind("SUPER + SHIFT + U", "Stremio", { launch = "stremio" })
 o.bind("SUPER + SHIFT + K", "Winboat", { launch = "/opt/winboat/winboat" })
 
 -- Changing the app menu
-hl.unbind("SUPER + ALT + SPACE")
-o.bind("SUPER + ALT + SPACE", "Apps", "omarchy-menu toggle apps")
+-- hl.unbind("SUPER + ALT + SPACE")
+-- o.bind("SUPER + ALT + SPACE", "Apps", "omarchy-menu toggle apps")
+
+-- LumaShift hotkeys (generated; review and keep only what you want).
+o.bind("SUPER + ALT + End", "LumaShift: toggle", "lumashiftctl toggle")
+o.bind("SUPER + ALT + Page_Up", "LumaShift: temperature up", "lumashiftctl adjust-temperature 100")
+o.bind("SUPER + ALT + Page_Down", "LumaShift: temperature down", "lumashiftctl adjust-temperature -100")
+o.bind("SUPER + CTRL + Page_Up", "LumaShift: gamma up", "lumashiftctl adjust-gamma 5")
+o.bind("SUPER + CTRL + Page_Down", "LumaShift: gamma down", "lumashiftctl adjust-gamma -5")
+o.bind("SUPER + ALT + Pause", "LumaShift: pause one hour", "lumashiftctl pause 60")
+o.bind("SUPER + ALT + R", "LumaShift: resume", "lumashiftctl resume")
+o.bind("SUPER + ALT + M", "LumaShift: movie approximation", "lumashiftctl effect movie")
+o.bind("SUPER + ALT + D", "LumaShift: darkroom approximation", "lumashiftctl effect darkroom")
